@@ -87,7 +87,8 @@ bool ArmCoprocSpaceDecoder::Decode(DecodedInsn* insn, ArmOpcode op) {
         return false;
     }
     if (l != 0u && rt == ArmGpr::kR15) {
-        if (cp_num == 15u) {
+        /* DDI 0100I MRC "Operation": Rd = R15 loads N, Z, C, V from data[31:28]. */
+        if (cp_num == 15u && processor_config_->arch_v6) {
             return false;
         }
         const bool dbgdscr_int = ((word >> 21) & 0x7u) == 0u &&
