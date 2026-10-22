@@ -29,6 +29,7 @@ public:
     void SetResetCoprocessorAccess(uint32_t value);
 
     void SetPendingResumeVector(uint32_t pc);
+    void SetPendingResumeCpsr(uint32_t cpsr);
 
     void RaiseUndefinedException(uint32_t guest_pc);
     void RaiseAbortDataException(uint32_t guest_pc);
@@ -70,6 +71,8 @@ private:
 
     uint32_t pending_resume_pc_        = 0;
     bool     pending_resume_pc_set_    = false;
+    uint32_t pending_resume_cpsr_      = 0;
+    bool     pending_resume_cpsr_set_  = false;
     uint32_t initial_pc_               = 0;
     bool     initial_thumb_            = false;
     uint32_t initial_sp_               = 0;

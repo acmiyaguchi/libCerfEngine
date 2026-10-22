@@ -233,6 +233,12 @@ void ArmCpu::RaiseResetException(uint32_t initial_pc, bool initial_thumb) {
     if (pending_resume_pc_set_) {
         state_.gprs[ArmGpr::kR15] = pending_resume_pc_;
         pending_resume_pc_set_    = false;
+        if (pending_resume_cpsr_set_) {
+            pending_resume_cpsr_set_ = false;
+            ArmPsrFull psr;
+            psr.word = pending_resume_cpsr_;
+            UpdateCpsrWithFlags(psr);
+        }
     } else {
         state_.cpsr.bits.thumb_mode = initial_thumb_ ? 1u : 0u;
         state_.gprs[ArmGpr::kR13]   = initial_sp_;
@@ -256,6 +262,11 @@ void ArmCpu::SetResetCoprocessorAccess(uint32_t value) {
 void ArmCpu::SetPendingResumeVector(uint32_t pc) {
     pending_resume_pc_     = pc;
     pending_resume_pc_set_ = true;
+}
+
+void ArmCpu::SetPendingResumeCpsr(uint32_t cpsr) {
+    pending_resume_cpsr_     = cpsr;
+    pending_resume_cpsr_set_ = true;
 }
 
 void CERFENGINE_CDECL ArmCpu::RaiseUndefinedExceptionHelper(ArmCpu* cpu, uint32_t guest_pc) {
