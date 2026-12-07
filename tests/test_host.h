@@ -115,6 +115,7 @@ public:
     void OnRebootRequested() override { TestFail("the guest requested a reboot"); }
     void OnResetDelivered() override {}
     void OnPowerDownRequest() override { TestFail("the guest requested power down"); }
+    bool OnFetchTrap(uint32_t pc) override { TestFail("fetch trap at 0x%08X", pc); }
     void OnBlockCompiled(const cerfengine::BlockCompileStats& stats) override {
         ++blocks_compiled_;
         guest_insns_ += stats.guest_insns;

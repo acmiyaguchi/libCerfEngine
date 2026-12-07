@@ -38,6 +38,8 @@ public:
 
     virtual void SetDmaRegion(uint32_t pa, uint32_t size) = 0;
 
+    virtual void SetFetchTrap(uint32_t first_pa, uint32_t last_pa) = 0;
+
     virtual uint8_t* ResolveGuestVaToHost(uint32_t va) = 0;
 
     virtual bool ResolveGuestVaToPa(uint32_t va, uint32_t* pa) = 0;

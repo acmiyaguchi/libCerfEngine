@@ -158,6 +158,10 @@ GuestEngine::RunStatus ArmJit::Run() {
                        cpu_state_->cpsr.bits.mode == ArmMode::kUser ? kBlockUser : kBlockPrivileged,
                        folded);
     if (native == nullptr) {
+        if (pc >= fetch_trap_first_ && pc <= fetch_trap_last_ &&
+            mmu_->State()->effective_control_register.bits.m == 0u && host_->OnFetchTrap(pc)) {
+            return RunStatus::kRunning;
+        }
         compiler_->SetPredecessor(predecessor_va_);
         void* compiled = nullptr;
         auto  compile  = [this, pc, &compiled] { compiled = compiler_->Compile(pc); };
@@ -254,6 +258,11 @@ void ArmJit::PrintFatalDump() {
 void ArmJit::FlushTranslationCache() { cache_->Flush(); }
 
 void ArmJit::SetDmaRegion(uint32_t, uint32_t) {}
+
+void ArmJit::SetFetchTrap(uint32_t first_pa, uint32_t last_pa) {
+    fetch_trap_first_ = first_pa;
+    fetch_trap_last_  = last_pa;
+}
 
 std::optional<uint8_t*> ArmJit::PeekGuestVa(uint32_t va) {
     return translator_->PeekDataTlb(va);

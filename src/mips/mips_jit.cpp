@@ -226,6 +226,11 @@ void MipsJit::SetDmaRegion(uint32_t pa, uint32_t size) {
     cache_->AddDmaRegion(pa, size);
 }
 
+void MipsJit::SetFetchTrap(uint32_t first_pa, uint32_t last_pa) {
+    engine_.Panic("MipsJit: fetch trap 0x%08X-0x%08X requested; the MIPS engine has none",
+                  first_pa, last_pa);
+}
+
 std::optional<uint8_t*> MipsJit::PeekGuestVa(uint32_t va) {
     uint32_t pa = 0;
     if (mmu_->Translate<kBlockPrivileged>(cpu_state_, va, MipsAccess::kRead, &pa) !=

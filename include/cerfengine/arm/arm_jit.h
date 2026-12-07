@@ -54,6 +54,7 @@ public:
     void EnterIdleWait() override;
     void SetCoreClockStopped(bool stopped) override;
     void SetDmaRegion(uint32_t pa, uint32_t size) override;
+    void SetFetchTrap(uint32_t first_pa, uint32_t last_pa) override;
 
 private:
     int  DispatchFaultFilter(void* exception_pointers, uint32_t guest_pc);
@@ -67,6 +68,8 @@ private:
     ArmMmu*                 mmu_      = nullptr;
     ArmTranslator*          translator_ = nullptr;
     uint32_t                predecessor_va_ = 0;
+    uint32_t                fetch_trap_first_ = 1u;
+    uint32_t                fetch_trap_last_  = 0u;
     ArmTranslationCache*    cache_    = nullptr;
     ArmBlockCompiler*       compiler_ = nullptr;
     ArmInterruptChannel*    channel_  = nullptr;

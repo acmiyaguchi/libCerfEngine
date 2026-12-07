@@ -31,6 +31,7 @@ public:
     virtual void OnRebootRequested()              = 0;
     virtual void OnResetDelivered()               = 0;
     virtual void OnPowerDownRequest()             = 0;
+    virtual bool OnFetchTrap(uint32_t pc)         = 0;
     virtual void OnBlockCompiled(const BlockCompileStats& stats) = 0;
 
     virtual bool HasPcTrace(uint32_t pc)                                          = 0;

@@ -56,6 +56,7 @@ public:
     void EnterIdleWait() override;
     void SetCoreClockStopped(bool stopped) override;
     void SetDmaRegion(uint32_t pa, uint32_t size) override;
+    void SetFetchTrap(uint32_t first_pa, uint32_t last_pa) override;
 
 private:
     void DeliverReset();
